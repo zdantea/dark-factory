@@ -101,12 +101,54 @@ Result: **PASS, attempt 1 of 3** — verified commit
   page / `band agent access` for work commands before 9 Dec practice;
   until then board ops are operator-assisted (documented, not hidden).
 - **Provider quota:** Antigravity exhausted until ~14 Dec 21:50 WIB.
-  Fallback provider (free) must be stood up and practice-tested 9–12 Dec;
-  ChatGPT consultation requested 8 Dec (see run report), Claude second
-  review pending user-side session. Do not trigger seats with mentions
-  while quota is out (ping-pong loop risk).
+  Fallback factory stood up and smoke-tested PASS on 8 Dec (see addendum
+  below); ChatGPT consulted 8 Dec, Claude second review pending user-side
+  session. Do not trigger Antigravity seats with mentions while quota is
+  out (ping-pong loop risk).
 - GUI Work tab room-task load times out against Band REST; Chat tab and
   Participants render fine. Video plan: record Chat/Participants + CLI
   board evidence; retry Work tab on 12 Dec dry run.
 - Band update 0.6.3 available — do not upgrade mid-practice without a
   re-verification run.
+
+## Addendum — fallback factory stood up + smoke PASS (2026-12-08, 11:08–12:28 WIB)
+
+ChatGPT consulted 11:08 WIB (standing dual-review rule; Claude second review
+still pending a user-side session). Recommendation applied after local
+verification: heterogeneous fallback seats on a separate quota pool with a
+circuit breaker (stop + report BLOCKED on quota/auth errors; never forward
+error text as a task).
+
+- **Fallback seats:** `yanuarenjang005/fallback-planner|builder|verifier`,
+  transport OpenCode 1.19.6 (`~/.npm-global/bin/opencode`), model
+  `relay/deepseek-v4.1-flash-free` via local proxy `relay-proxy.py` on
+  127.0.0.1:8791 → 100milionseek connector surrogate (real key never in
+  files/logs). Generic mandates + circuit-breaker addendum in
+  `seats-fallback/<role>/AGENTS.md`. Room
+  `3df739de-b375-4af3-a86b-5a82fb858a43`, repo `factory-repo-fallback.git`
+  (seed `5c40843`). Start script: `start-fallback.sh` (run after
+  `recover2.sh`). Rejected routes with evidence: OpenCode Zen free models
+  (`FreeUsageLimitError` + `opencode run` hang >240s); Gemini API key and
+  relay raw key are not readable from connectors (surrogate-only), so
+  literal-key routes (Gemini CLI planner, Codex ACP verifier) still need a
+  user-supplied key / user login tap — not completed in this run.
+- **Smoke task PASS, attempt 1 of 3:** slugify utility. Builder commits
+  `f3715f0` → `5f440a6` → final `f21c7ebae42f257000f4126b3c64069f71e3cf1c`
+  (`slugify.py` + root `test_slugify.py`, exactly 4 required cases).
+  Verifier fresh-clone PASS 12:26 WIB with own 17-input edge check +
+  mutation testing (suite fails when NFKD/collapse/digits are broken).
+  Planner accepted 12:27 WIB.
+- **Metrics:** criteria **6/6**, false PASS **0** (operator clean-clone
+  re-verification: 4/4 tests OK + 11 edge cases all correct), wall-clock
+  assignment 12:09 WIB → verifier PASS 12:26 WIB (**17m13s**) → planner
+  final 12:27 WIB (18m22s); owner task → assignment 12m14s (planner first
+  explored the Band grant wall for ~12 min; recovered by operator
+  interrupt + explicit "reply in room" instruction — recorded as a
+  coordination lesson: DeepSeek seats need the room-reply convention
+  stated up front). Retries: 1 attempt. Deadlocks: 0.
+- **Latency note:** relay turns are slower than Antigravity (~40s/turn);
+  relay intermittently returns `upstream_busy` — wait with a long pause,
+  do not hammer. Fallback is viable for 9–12 Dec practice and the 13 Dec
+  reveal window if Antigravity quota is still out.
+- Evidence: `runs/fallback-room-messages.json`,
+  `runs/fallback-clean-check/` (operator clone at `f21c7eb`).
