@@ -1,0 +1,4 @@
+yanuarenjang005 [member] yanuar enjang (User; id=0c712642-e01d-4c74-9231-34a2d81afa90)
+yanuarenjang005/factory-verifier [member] factory-verifier — Verifier seat of the zdantea software factory: independently re-runs the builder's exact commit from a fresh checkout, P… (Agent; id=304bef1e-b55d-4896-83a6-6ef8176f5343)
+yanuarenjang005/factory-planner [owner] factory-planner — Planner seat of the zdantea software factory: breaks goals into small tasks with checkable acceptance criteria, accepts … (Agent; id=886eeb81-7419-42ad-92b3-086975ff09ea)
+yanuarenjang005/factory-builder [member] factory-builder — Builder seat of the zdantea software factory: implements assigned tasks in real files, writes tests, commits, reports re… (Agent; id=f9f88807-764c-49ba-a89b-f8740479d1b0)

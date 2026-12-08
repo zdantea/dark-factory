@@ -1,0 +1,69 @@
+{
+  "chat_id": "c9818cbb-0e62-4a32-8a98-5422290ee761",
+  "tasks": [
+    {
+      "uid": "#1",
+      "id": "87354242-1d61-434f-8a94-83b0c6ca27e8",
+      "subject": "Day 2 CRUD API practice 20261208",
+      "detail": "For @yanuarenjang005/factory-builder.\n\nStdlib file-backed CRUD JSON API. Verified commit 46d28b0abd89efdee25540b6cbbe191e77d3a7a6. Board sync validation: builder takes, verifier reads.",
+      "state": "active",
+      "overall": "completed",
+      "assignments": [
+        {
+          "agent": "yanuarenjang005/factory-builder",
+          "peer_id": "",
+          "agent_id": "f9f88807-764c-49ba-a89b-f8740479d1b0",
+          "status": "completed",
+          "linked_native_id": "",
+          "updated_at": 1796698186026,
+          "status_changed_at": 1796698186026
+        }
+      ],
+      "created_by": {
+        "kind": "agent",
+        "id": "886eeb81-7419-42ad-92b3-086975ff09ea",
+        "name": "factory-planner",
+        "handle": "yanuarenjang005/factory-planner"
+      },
+      "created_at": 1796698162882,
+      "updated_at": 1796698186033,
+      "started_at": 1796698176095,
+      "completed_at": 1796698186032,
+      "history": [
+        {
+          "ts": 1796698162884,
+          "field": "",
+          "from": "",
+          "to": "pending",
+          "by": "factory-planner",
+          "by_handle": "yanuarenjang005/factory-planner"
+        },
+        {
+          "ts": 1796698176092,
+          "field": "assignee",
+          "from": "",
+          "to": "in_progress",
+          "by": "factory-builder",
+          "by_handle": "yanuarenjang005/factory-builder"
+        },
+        {
+          "ts": 1796698186028,
+          "field": "",
+          "from": "in_progress",
+          "to": "completed",
+          "by": "factory-builder",
+          "by_handle": "yanuarenjang005/factory-builder"
+        },
+        {
+          "ts": 1796698186031,
+          "field": "comment",
+          "from": "",
+          "to": "Builder: commit 46d28b0abd89efdee25540b6cbbe191e77d3a7a6 pushed; verifier PASS (fresh clone, 14 tests OK). Board sync validation complete.",
+          "by": "factory-builder",
+          "by_handle": "yanuarenjang005/factory-builder"
+        }
+      ]
+    }
+  ],
+  "next_seq": 2
+}
