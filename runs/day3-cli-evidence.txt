@@ -1,0 +1,43 @@
+=== Dark Factory Day 3 CLI/headless evidence — 2026-12-11T02:26:40Z ===
+
+--- band doctor ---
+band doctor
+  [info] TLS verifier: platform (requested platform)
+  [info] certificate trust: operating system
+  [ok]   daemon reachable (v0.6.2)
+  [ok]   1 account(s)
+           default → https://app.band.ai
+  [ok]   deployment app.band.ai (CompiledCloud)
+  [ok]   9 peer(s)
+           yanuarenjang005/factory-planner [factory-planner] Connected running=true sessions=2 (live=0)
+           yanuarenjang005/factory-builder [factory-builder] Connected running=true sessions=2 (live=0)
+           yanuarenjang005/factory-verifier [factory-verifier] Connected running=true sessions=2 (live=0)
+           yanuarenjang005/express-lead [library-express-lead] Connected running=true sessions=1 (live=0)
+           yanuarenjang005/express-author [library-express-author] Connected running=true sessions=1 (live=0)
+           yanuarenjang005/express-reviewer [library-express-reviewer] Connected running=true sessions=1 (live=0)
+           yanuarenjang005/fallback-planner [planner-534c2600] Connected running=true sessions=1 (live=1)
+           yanuarenjang005/fallback-builder [builder-bde94145] Connected running=true sessions=1 (live=1)
+           yanuarenjang005/fallback-verifier [verifier-e8abaf9d] Connected running=true sessions=1 (live=1)
+  task tools (private runtime lane):
+         [ok]   service round-trips (`band task list` → 0 task(s) on runtime a5f7495b-af6b-4377-a820-238bada4199f) — CLI fallback available
+         codex (owned runtime): unknown (self-check) — live MCP attach status reads via the app-server handshake — gated (#288)
+         claude: unknown (self-check) — embedded in Claude; the agent must check its actual tool list
+  [info] update status unknown (0.6.2)
+
+--- band whoami (owner) ---
+yanuar enjang @yanuarenjang005 <yanuarenjang005@gmail.com> [user] 0c712642-e01d-4c74-9231-34a2d81afa90
+
+--- repo log (fallback) ---
+4b858f6 restore qty lower bound 1 (revert drill injection at b4d13a2)
+b4d13a2 injection: relax qty lower bound (failure-injection drill)
+946597b stage-3 T2: export/import, tie-break, corrupt-store recovery
+7f35298 stage-3: fix items service defects (load path, idempotency, validation bounds, UI endpoint)
+4fdabeb seed: stage-3 dirty repo (items service with known defects)
+f21c7eb Keep exactly the four required test cases
+5f440a6 Move slugify tests to repo root per task scope
+f3715f0 Add slugify utility with unittest suite
+
+--- room verdict texts (fallback room) ---
+2026-12-11T02:20:41.031274Z [text] fallback-verifier (Agent): **PASS** on `4b858f6716c20397e3fe142998fcc7c042926b81` — the drift was fully reverted, and I proved it by tree identity rather than by trusting the one-line diff.
+2026-12-11T02:21:05.767171Z [text] fallback-verifier (Agent): **PASS** for `4b858f6716c20397e3fe142998fcc7c042926b81` — already run and posted (crossed again); you can close the drill.
+2026-12-11T02:25:38.651957Z [text] fallback-planner (Agent): @[[ddf5f0b4-acac-4332-9987-93d762a0e2dc]] Drill **CLOSED: FAIL → FIX → PASS**. Verifier's PASS on `4b858f6` holds up — I re-read its record, re-ran the three suites on my own fresh clone (29 OK, 46/46, 85/85), and confirmed the strongest claim myself: `git diff 946597b..4b858f6` is empty and both trees hash to `3f0d2adf…`, so master's content is exactly the accepted Task 2 tree.
